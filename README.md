@@ -1,6 +1,46 @@
-# My-Jogyo MCP Server
+# Oh-My-Claude-Jogyo
 
-MCP (Model Context Protocol) server for My-Jogyo scientific research automation - Claude Code integration.
+> Scientific Research Automation for Claude Code
+
+MCP (Model Context Protocol) server that brings rigorous scientific research workflows to Claude Code, with structured markers, quality gates, and multi-agent orchestration.
+
+---
+
+## Acknowledgments & Inspirations
+
+This project stands on the shoulders of two remarkable projects. I want to express my deepest respect and gratitude to the creators.
+
+### [My-Jogyo (Gyoshu)](https://github.com/Yeachan-Heo/My-Jogyo) by Yeachan Heo
+
+My-Jogyo is the original scientific research automation system built as an OpenCode plugin. It introduced groundbreaking concepts that form the foundation of this project:
+
+- **The "Never Trust" Philosophy**: Every research claim must be adversarially verified before acceptance
+- **Multi-Agent Academic Hierarchy**: The brilliant metaphor of Korean academia (교수 Professor → 조교 Teaching Assistant → 박사 PhD Reviewer) that creates a rigorous verification pipeline
+- **Scientific Marker System**: 40+ structured markers (`[FINDING]`, `[STAT:ci]`, `[STAT:effect_size]`) enabling automated quality assessment
+- **Two-Gate Completion System**: Independent evaluation of research quality (Trust Gate) and goal achievement (Goal Gate)
+- **Notebook-Centric Architecture**: Using Jupyter notebooks as the source of truth for reproducible research
+
+The depth of thought in My-Jogyo's design - from atomic file operations to PID reuse protection - demonstrates what production-quality research automation should look like.
+
+### [Oh-My-Claude-Sisyphus](https://github.com/Yeachan-Heo/oh-my-claude-sisyphus) by Yeachan Heo
+
+Oh-My-Claude-Sisyphus showed how to elegantly extend Claude Code within its architectural constraints. Key patterns I learned and adopted:
+
+- **Hook-Based Architecture**: Using `hooks.json` with shell/node scripts for event-driven behavior
+- **The Sisyphean Philosophy**: "The boulder never stops" - persisting until every task is complete
+- **Intelligent Model Routing**: Matching task complexity to appropriate models (Haiku → Sonnet → Opus)
+- **Skill Composition System**: Layered capabilities that stack (Execution + Enhancement + Guarantee)
+- **Stop Hook for Continuation**: Clever workaround for auto-continuation within Claude Code's constraints
+
+The pragmatic engineering decisions in Sisyphus - balancing ambition with platform realities - guided this port's design.
+
+### A Note of Respect
+
+Both projects come from the same creator, [Yeachan Heo](https://github.com/Yeachan-Heo), whose vision for AI-assisted development and research is truly inspiring. The combination of academic rigor (My-Jogyo) and practical engineering (Sisyphus) represents the best of what developer tooling can be.
+
+This project is my humble attempt to bring My-Jogyo's scientific rigor to Claude Code using Sisyphus's architectural patterns. Any elegance here is inherited; any shortcomings are my own.
+
+---
 
 ## Overview
 
