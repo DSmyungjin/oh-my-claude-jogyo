@@ -1,0 +1,72 @@
+{
+  "$schema": "https://claude.ai/schemas/hooks-v1.json",
+  "description": "My-Jogyo Research Automation Hooks for Claude Code",
+  "hooks": [
+    {
+      "name": "ResearchKeywordDetector",
+      "type": "UserPromptSubmit",
+      "enabled": true,
+      "script": "./keyword-detector.mjs",
+      "description": "Detect research keywords (/gyoshu, analyze, research) and inject research mode context",
+      "priority": 100
+    },
+    {
+      "name": "PythonOutputCapture",
+      "type": "PostToolUse",
+      "enabled": true,
+      "script": "./python-output-capture.mjs",
+      "description": "Auto-capture Python REPL outputs with scientific markers to notebook",
+      "priority": 50,
+      "filter": {
+        "tools": ["python_repl", "bash"]
+      }
+    },
+    {
+      "name": "ResearchContinuation",
+      "type": "Stop",
+      "enabled": true,
+      "script": "./research-continuation.mjs",
+      "description": "Remind about incomplete research and auto-continue in AUTO mode",
+      "priority": 100
+    },
+    {
+      "name": "MarkerValidator",
+      "type": "PostToolUse",
+      "enabled": true,
+      "script": "./marker-validator.mjs",
+      "description": "Validate scientific markers in Python outputs and warn about missing evidence",
+      "priority": 30,
+      "filter": {
+        "tools": ["python_repl"]
+      }
+    },
+    {
+      "name": "SessionCleanup",
+      "type": "SessionEnd",
+      "enabled": true,
+      "script": "./session-cleanup.mjs",
+      "description": "Clean up Python bridge processes and temporary files on session end",
+      "priority": 100
+    }
+  ],
+  "settings": {
+    "research_mode": {
+      "auto_notebook_capture": true,
+      "marker_validation": true,
+      "auto_continuation": false,
+      "max_auto_cycles": 10,
+      "stage_timeout_minutes": 4
+    },
+    "validation_thresholds": {
+      "trust_score_verified": 80,
+      "trust_score_partial": 60,
+      "finding_proximity_lines": 10
+    },
+    "paths": {
+      "notebooks_dir": "notebooks",
+      "reports_dir": "reports",
+      "data_dir": "data",
+      "runtime_dir": ".gyoshu/runtime"
+    }
+  }
+}
